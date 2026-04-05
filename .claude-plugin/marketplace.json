@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "pluginRoot": "."
+  },
+  "plugins": [
+    {
+      "name": "praxis",
+      "source": ".",
+      "skills": [
+        "./skills/init",
+        "./skills/execute",
+        "./skills/status",
+        "./skills/update",
+        "./skills/plan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "content-series",
+  "name": "Content Series",
+  "description": "Produce a series of articles with research, writing, review, and publish phases. Articles are written in parallel after the research phase.",
+  "domain": "content",
+  "parameters": {
+    "article_count": {
+      "type": "integer",
+      "default": 5,
+      "prompt": "How many articles?"
+    },
+    "topic": {
+      "type": "string",
+      "prompt": "What's the overarching topic or theme?"
+    },
+    "platform": {
+      "type": "string",
+      "default": "blog",
+      "prompt": "Where will these be published?"
+    }
+  },
+  "milestones": [
+    {
+      "id_pattern": "ms-research",
+      "title": "Research & Strategy",
+      "order": 1,
+      "tasks": [
+        {
+          "id_pattern": "task-landscape",
+          "title": "Research {topic} landscape — competitors, gaps, audience",
+          "type": "autonomous",
+          "estimated_minutes": 90,
+          "depends_on": [],
+          "deliverable": "landscape-research.md",
+          "acceptance_criteria": "Covers top 5 competitors, identifies 3+ content gaps, defines target audience"
+        },
+        {
+          "id_pattern": "task-outline",
+          "title": "Create series outline with {article_count} article topics",
+          "type": "autonomous",
+          "estimated_minutes": 45,
+          "depends_on": ["task-landscape"],
+          "deliverable": "series-outline.md",
+          "acceptance_criteria": "Each article has title, angle, target keyword, and 3-5 section headers"
+        }
+      ]
+    },
+    {
+      "id_pattern": "ms-production",
+      "title": "Content Production",
+      "order": 2,
+      "tasks_dynamic": {
+        "count": "{article_count}",
+        "id_pattern": "task-article-{n}",
+        "title": "Write article {n} from the series outline",
+        "type": "autonomous",
+        "estimated_minutes": 120,
+        "depends_on": ["task-outline"],
+        "deliverable": "article-{n}.md",
+        "acceptance_criteria": "1500+ words, follows outline structure, includes intro/conclusion, uses target keyword naturally"
+      }
+    },
+    {
+      "id_pattern": "ms-review",
+      "title": "Review & Publish",
+      "order": 3,
+      "tasks": [
+        {
+          "id_pattern": "task-review",
+          "title": "Cross-article consistency review and internal linking",
+          "type": "autonomous",
+          "estimated_minutes": 60,
+          "depends_on_all_dynamic": true,
+          "deliverable": "review-notes.md",
+          "acceptance_criteria": "All articles reviewed, cross-links added, tone consistent across series"
+        },
+        {
+          "id_pattern": "task-seo",
+          "title": "SEO optimization pass on all {article_count} articles",
+          "type": "autonomous",
+          "estimated_minutes": 45,
+          "depends_on": ["task-review"],
+          "deliverable": "seo-report.md",
+          "acceptance_criteria": "Each article has meta description, optimized headers, keyword density 1-2%"
+        },
+        {
+          "id_pattern": "task-publish",
+          "title": "Publish all articles to {platform}",
+          "type": "manual",
+          "estimated_minutes": 30,
+          "depends_on": ["task-seo"],
+          "deliverable": "publish-checklist.md",
+          "acceptance_criteria": "All articles live on {platform} with correct formatting"
+        }
+      ]
+    },
+    {
+      "id_pattern": "ms-verify",
+      "title": "Verification",
+      "order": 4,
+      "tasks": [
+        {
+          "id_pattern": "task-verify",
+          "title": "Verify goal: {article_count} SEO-optimized articles on {topic} published to {platform}",
+          "type": "autonomous",
+          "estimated_minutes": 15,
+          "depends_on": ["task-publish"],
+          "deliverable": "verification.md",
+          "acceptance_criteria": "All articles exist, meet quality criteria, goal statement satisfied"
+        }
+      ]
+    }
+  ]
+}

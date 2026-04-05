@@ -1,0 +1,21 @@
+{
+  "name": "praxis",
+  "version": "1.2.0",
+  "description": "Autonomous project execution engine — DAG-based task planning, dependency-aware scheduling, self-healing execution, velocity tracking, quality loops with 4-role adversarial evaluation, and write-safe state management.",
+  "author": {
+    "name": "Praxis Contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "projects",
+    "execution",
+    "autonomous",
+    "DAG",
+    "scheduling",
+    "kanban",
+    "velocity",
+    "task-management",
+    "quality-loops",
+    "adversarial-evaluation"
+  ]
+}
